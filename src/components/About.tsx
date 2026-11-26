@@ -336,7 +336,7 @@ export default function About() {
           </div>
 
           <Link
-            href="/javascript"
+            href="/"
             className="
               inline-flex
               shrink-0
