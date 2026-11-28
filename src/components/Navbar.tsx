@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 
 import {
   Code2,
@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLayout } from "@/components/LayoutContext";
 
 const navLinks = [
@@ -56,9 +57,14 @@ const navLinks = [
 ];
 
 const Navbar = () => {
-  const [activeLink, setActiveLink] = useState("/");
+  const pathname = usePathname();
 
   const { navbarOpen, setNavbarOpen } = useLayout();
+
+  const isLinkActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
+
+  const isAboutActive = isLinkActive("/about");
 
   return (
     <nav
@@ -74,7 +80,6 @@ const Navbar = () => {
         backdrop-blur-xl
       "
     >
-      {/* Top glow */}
       <div
         className="
           absolute
@@ -98,9 +103,6 @@ const Navbar = () => {
           lg:px-8
         "
       >
-        {/* =================================================
-            DESKTOP / TOP BAR
-        ================================================= */}
         <div
           className="
             flex
@@ -110,7 +112,6 @@ const Navbar = () => {
             gap-4
           "
         >
-          {/* LOGO */}
           <Link
             href="/"
             className="
@@ -174,7 +175,6 @@ const Navbar = () => {
             </h1>
           </Link>
 
-          {/* DESKTOP NAV */}
           <div
             className="
               hidden
@@ -193,13 +193,13 @@ const Navbar = () => {
               "
             >
               {navLinks.map(({ name, href, icon: Icon }) => {
-                const isActive = activeLink === name;
+                const isActive = isLinkActive(href);
 
                 return (
                   <li key={name}>
                     <Link
                       href={href}
-                      onClick={() => setActiveLink(name)}
+                      aria-current={isActive ? "page" : undefined}
                       className={`
                         group
                         relative
@@ -259,35 +259,35 @@ const Navbar = () => {
             </ul>
           </div>
 
-          {/* RIGHT SIDE */}
           <div className="flex shrink-0 items-center gap-3">
-            {/* ABOUT */}
             <Link
               href="/about"
-              className="
+              aria-current={isAboutActive ? "page" : undefined}
+              className={`
                 hidden
                 items-center
                 rounded-full
                 border
-                border-white/10
                 px-4
                 py-2
                 text-sm
                 font-medium
-                text-[#E4E9F2]
                 transition-all
                 duration-300
-                hover:border-cyan-400/50
-                hover:bg-cyan-400/5
-                hover:text-cyan-300
                 sm:inline-flex
-              "
+
+                ${
+                  isAboutActive
+                    ? "border-cyan-400/50 bg-cyan-400/10 text-cyan-300"
+                    : "border-white/10 text-[#E4E9F2] hover:border-cyan-400/50 hover:bg-cyan-400/5 hover:text-cyan-300"
+                }
+              `}
             >
               About
             </Link>
 
-            {/* MOBILE BUTTON */}
             <button
+              type="button"
               onClick={() => setNavbarOpen((value) => !value)}
               aria-label="Toggle navigation"
               aria-expanded={navbarOpen}
@@ -318,9 +318,6 @@ const Navbar = () => {
           </div>
         </div>
 
-        {/* =================================================
-            MOBILE MENU
-        ================================================= */}
         {navbarOpen && (
           <div
             className="
@@ -334,16 +331,14 @@ const Navbar = () => {
           >
             <ul className="flex max-h-[70vh] flex-col gap-1 overflow-y-auto">
               {navLinks.map(({ name, href, icon: Icon }) => {
-                const isActive = activeLink === name;
+                const isActive = isLinkActive(href);
 
                 return (
                   <li key={name}>
                     <Link
                       href={href}
-                      onClick={() => {
-                        setActiveLink(name);
-                        setNavbarOpen(false);
-                      }}
+                      onClick={() => setNavbarOpen(false)}
+                      aria-current={isActive ? "page" : undefined}
                       className={`
                         flex
                         items-center
@@ -374,22 +369,24 @@ const Navbar = () => {
                 <Link
                   href="/about"
                   onClick={() => setNavbarOpen(false)}
-                  className="
+                  aria-current={isAboutActive ? "page" : undefined}
+                  className={`
                     mt-1
                     flex
                     items-center
                     rounded-lg
                     border
-                    border-white/10
                     px-3
                     py-2.5
                     text-sm
                     font-medium
-                    text-[#E4E9F2]
-                    hover:border-cyan-400/30
-                    hover:bg-cyan-400/5
-                    hover:text-cyan-300
-                  "
+
+                    ${
+                      isAboutActive
+                        ? "border-cyan-400/50 bg-cyan-400/10 text-cyan-300"
+                        : "border-white/10 text-[#E4E9F2] hover:border-cyan-400/30 hover:bg-cyan-400/5 hover:text-cyan-300"
+                    }
+                  `}
                 >
                   About
                 </Link>
