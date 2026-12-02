@@ -11,12 +11,32 @@ import {
   ArrowRight,
   Gauge,
   ShieldCheck,
+  FileCode2,
+  Palette,
+  Radio,
+  Container,
 } from "lucide-react";
 
 const topics = [
   {
+    name: "HTML",
+    href: "/html",
+    icon: FileCode2,
+  },
+  {
+    name: "CSS",
+    href: "/css",
+    icon: Palette,
+  },
+  {
     name: "JavaScript",
     href: "/javascript",
+    icon: Braces,
+  },
+
+  {
+    name: "Js-Concepts",
+    href: "/js-concepts",
     icon: Braces,
   },
   {
@@ -40,9 +60,35 @@ const topics = [
     icon: Server,
   },
   {
+    name: "Express",
+    href: "/express",
+    icon: Server,
+  },
+  {
+    name: "Rest APIs",
+    href: "/rest-apis",
+    icon: Server,
+  },
+  {
+    name: "Authentication",
+    href: "/authentication",
+    icon: ShieldCheck,
+  },
+  {
     name: "Database",
     href: "/database",
     icon: Database,
+  },
+  {
+    name: "Real-Time",
+    href: "/realtime-distributed-systems",
+    icon: Radio,
+  },
+  { name: "DevOps", href: "/devops", icon: Container },
+  {
+    name: "Performance",
+    href: "/performance",
+    icon: Gauge,
   },
   {
     name: "AI",
@@ -66,21 +112,6 @@ const topics = [
   },
   {
     name: "Interview",
-    href: "/interview",
-    icon: Component,
-  },
-  {
-    name: "Authentication",
-    href: "/authentication",
-    icon: ShieldCheck,
-  },
-  {
-    name: "Performance",
-    href: "/performance",
-    icon: Gauge,
-  },
-  {
-    name: "interview",
     href: "/interview",
     icon: Component,
   },
