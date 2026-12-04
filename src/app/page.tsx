@@ -158,7 +158,7 @@ export default function HomePage() {
 
             <div className="mt-14 grid grid-cols-3 gap-3 border-t border-white/10 pt-7 text-center sm:mt-16 sm:gap-8 sm:pt-8">
               {[
-                { value: "17+", label: "Learning paths" },
+                { value: "20+", label: "Learning paths" },
                 { value: "300+", label: "Concepts" },
                 { value: "500+", label: "Code examples" },
               ].map((stat) => (
